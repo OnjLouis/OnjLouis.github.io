@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="StreamSift is a free, accessible way to find and play internet radio, podcasts and public audio on desktop and mobile.">
+  <meta name="theme-color" content="#f4f7fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#14191f" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="StreamSift – Accessible radio and podcast listening">
+  <meta property="og:description" content="Find internet radio, podcasts and public audio. Listen with a keyboard or screen reader. Free, with no ads or account.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://onj.me/streamsift/">
+  <meta property="og:image" content="https://onj.me/streamsift/streamsift-icon.png">
+  <meta property="og:image:alt" content="StreamSift icon, a letter S over blue audio bars">
+  <link rel="canonical" href="https://onj.me/streamsift/">
+  <link rel="icon" href="streamsift-icon.png" type="image/png">
+  <title>StreamSift – Accessible radio and podcast listening</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --background: #f4f7fb;
+      --surface: #ffffff;
+      --surface-strong: #eaf2fb;
+      --text: #17202a;
+      --muted: #465466;
+      --border: #ccd7e3;
+      --primary: #075ca8;
+      --primary-text: #ffffff;
+      --accent: #167098;
+      --focus: #b34900;
+      --shadow: rgba(24, 39, 56, 0.1);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #14191f;
+        --surface: #1e252d;
+        --surface-strong: #263746;
+        --text: #f4f7fa;
+        --muted: #c3ced9;
+        --border: #465563;
+        --primary: #8bc8ff;
+        --primary-text: #10202e;
+        --accent: #91d6f9;
+        --focus: #ffb46e;
+        --shadow: rgba(0, 0, 0, 0.28);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--primary);
+      text-underline-offset: 0.18em;
+      text-decoration-thickness: 0.08em;
+    }
+
+    a:hover {
+      text-decoration-thickness: 0.13em;
+    }
+
+    a:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 4px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 1rem;
+      top: -5rem;
+      z-index: 10;
+      padding: 0.65rem 0.9rem;
+      border-radius: 4px;
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .skip-link:focus {
+      top: 1rem;
+    }
+
+    .page-width {
+      width: min(68rem, calc(100% - 2rem));
+      margin: 0 auto;
+    }
+
+    .site-nav {
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .site-nav .page-width {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 3.5rem;
+    }
+
+    .site-name {
+      color: var(--text);
+      font-weight: 750;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem 1rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .intro {
+      display: grid;
+      grid-template-columns: 7.5rem minmax(0, 1fr);
+      align-items: center;
+      gap: 1.5rem;
+      padding: 2.5rem 0 2rem;
+    }
+
+    .app-icon {
+      width: 7.5rem;
+      height: 7.5rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: 0 0.35rem 1rem var(--shadow);
+    }
+
+    h1,
+    h2,
+    h3 {
+      line-height: 1.2;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 2.65rem;
+    }
+
+    h2 {
+      margin: 0 0 1rem;
+      font-size: 1.65rem;
+    }
+
+    h3 {
+      margin: 0 0 0.35rem;
+      font-size: 1.16rem;
+    }
+
+    p {
+      margin: 0 0 0.85rem;
+    }
+
+    .tagline {
+      max-width: 47rem;
+      margin: 0.45rem 0 1.2rem;
+      color: var(--muted);
+      font-size: 1.14rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .action {
+      display: inline-block;
+      min-height: 2.8rem;
+      padding: 0.56rem 0.9rem;
+      border: 2px solid var(--primary);
+      border-radius: 6px;
+      font-weight: 750;
+      text-decoration: none;
+    }
+
+    .action.primary {
+      background: var(--primary);
+      color: var(--primary-text);
+    }
+
+    .platforms {
+      grid-column: 1 / -1;
+      margin: 0;
+      padding: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface-strong);
+      text-align: center;
+      font-weight: 700;
+    }
+
+    section {
+      padding: 2.2rem 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .lead {
+      max-width: 48rem;
+      color: var(--muted);
+    }
+
+    .feature-grid,
+    .download-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem 2rem;
+      margin-top: 1.4rem;
+    }
+
+    .feature {
+      padding-left: 0.9rem;
+      border-left: 4px solid var(--accent);
+    }
+
+    .feature p,
+    .download p {
+      color: var(--muted);
+    }
+
+    .download {
+      padding: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+
+    .download p:last-child,
+    .feature p:last-child {
+      margin-bottom: 0;
+    }
+
+    .steps {
+      max-width: 48rem;
+      padding-left: 1.5rem;
+    }
+
+    .steps li {
+      margin-bottom: 0.65rem;
+      padding-left: 0.25rem;
+    }
+
+    footer {
+      padding: 1.6rem 0 2.4rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 1rem;
+      margin: 0 0 0.7rem;
+      padding: 0;
+      list-style: none;
+    }
+
+    @media (max-width: 44rem) {
+      .site-nav .page-width,
+      .intro {
+        align-items: flex-start;
+      }
+
+      .site-nav .page-width {
+        flex-direction: column;
+        padding: 0.8rem 0;
+      }
+
+      .intro {
+        grid-template-columns: 4.75rem minmax(0, 1fr);
+        gap: 1rem;
+        padding-top: 1.7rem;
+      }
+
+      .app-icon {
+        width: 4.75rem;
+        height: 4.75rem;
+      }
+
+      h1 {
+        font-size: 2.15rem;
+      }
+
+      .actions {
+        grid-column: 1 / -1;
+      }
+
+      .feature-grid,
+      .download-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .download-links {
+      margin: 0;
+      padding-left: 1.25rem;
+    }
+
+    .download-links li + li {
+      margin-top: 0.35rem;
+    }
+
+    .release-link {
+      margin: 1rem 0 0;
+    }
+
+    @media (max-width: 30rem) {
+      .intro {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <nav class="site-nav" aria-label="Site navigation">
+    <div class="page-width">
+      <a class="site-name" href="https://onj.me/software/">Andre Louis Software</a>
+      <ul class="nav-links">
+        <li><a href="#downloads">Downloads</a></li>
+        <li><a href="https://github.com/OnjLouis/StreamSift/blob/main/Mobile-Manual.md">Mobile manual</a></li>
+        <li><a href="https://github.com/OnjLouis/StreamSift">Source code</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main-content" tabindex="-1">
+    <header class="page-width intro">
+      <img class="app-icon" src="streamsift-icon.png" width="120" height="120" alt="">
+      <div>
+        <h1>StreamSift</h1>
+        <p class="tagline">Find and play internet radio, podcasts and public audio. Search by name or paste a web address, then choose what you want to hear. StreamSift is designed for keyboard and screen-reader use.</p>
+        <div class="actions">
+          <a class="action primary" href="#downloads">Choose your download</a>
+        </div>
+      </div>
+      <p class="platforms">Free and open source. No ads. No account needed.</p>
+    </header>
+
+    <section aria-labelledby="features-title">
+      <div class="page-width">
+        <h2 id="features-title">What you can do with StreamSift</h2>
+        <div class="feature-grid">
+          <div class="feature">
+            <h3>Find the audio on a page</h3>
+            <p>Search for a radio station or podcast by name. You can also paste a supported webpage, podcast feed, media directory or direct audio link to see what’s available to play.</p>
+          </div>
+          <div class="feature">
+            <h3>Listen with a keyboard or screen reader</h3>
+            <p>Browse the results by keyboard on desktop and open them in your chosen media player. Play directly on iPhone and Android, with support for VoiceOver, TalkBack and your phone’s media controls.</p>
+          </div>
+          <div class="feature">
+            <h3>Keep your favourite stations and recordings</h3>
+            <p>Save favourites for quick access or let StreamSift pick one at random. Export them as an M3U8 playlist to take them to another device.</p>
+          </div>
+          <div class="feature">
+            <h3>Pick up a podcast where you left off</h3>
+            <p>On mobile, StreamSift remembers your place in unfinished recordings so you can switch between episodes. Use Now Playing to change speed, or set a sleep timer that fades the audio out.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="downloads" aria-labelledby="downloads-title">
+      <div class="page-width">
+        <h2 id="downloads-title">Choose your build</h2>
+        <div class="download-grid">
+          <div class="download">
+            <h3>iPhone</h3>
+            <p>Requires iOS 17 or later.</p>
+            <p><a href="https://apps.apple.com/gb/app/streamsift/id6839556476">Get StreamSift on the App Store</a></p>
+          </div>
+          <div class="download">
+            <h3>Android</h3>
+            <p>For 64-bit devices running Android 8 or later. Install the APK from GitHub.</p>
+            <p><a href="https://github.com/OnjLouis/StreamSift/releases/download/android-v1.3.9/StreamSift-Android-1.3.9.apk">Download StreamSift for Android</a></p>
+          </div>
+          <div class="download">
+            <h3>Windows</h3>
+            <p>The x64 build requires the .NET 10 Desktop Runtime.</p>
+            <p><a href="https://github.com/OnjLouis/StreamSift/releases/download/v1.3.11/StreamSift-Windows-x64-1.3.11.zip">Download StreamSift for Windows x64</a></p>
+          </div>
+          <div class="download">
+            <h3>macOS</h3>
+            <p>One build for Apple Silicon and Intel. Requires macOS 13 or later.</p>
+            <p><a href="https://github.com/OnjLouis/StreamSift/releases/download/v1.3.11/StreamSift-1.3.11-macOS.zip">Download StreamSift for macOS</a></p>
+          </div>
+          <div class="download">
+            <h3>Linux</h3>
+            <p>For x64 systems with GTK 4.14 or later. Extract the ZIP and run the included <code>Install.sh</code>.</p>
+            <p><a href="https://github.com/OnjLouis/StreamSift/releases/download/linux-v1.3.11/StreamSift-Linux-x64-1.3.11.zip">Download StreamSift for Linux x64</a></p>
+          </div>
+          <div class="download">
+            <h3>Windows 7 SP1</h3>
+            <p>Choose the build that matches your version of Windows. It requires .NET Desktop Runtime 6.0.36.</p>
+            <ul class="download-links">
+              <li><a href="https://github.com/OnjLouis/StreamSift/releases/download/win7-v1.3.11/StreamSift-Windows7-x86-1.3.11.zip">Download StreamSift for Windows 7 32-bit</a></li>
+              <li><a href="https://github.com/OnjLouis/StreamSift/releases/download/win7-v1.3.11/StreamSift-Windows7-x64-1.3.11.zip">Download StreamSift for Windows 7 64-bit</a></li>
+            </ul>
+          </div>
+        </div>
+        <p class="release-link"><a href="https://github.com/OnjLouis/StreamSift/releases">Browse all builds and release notes on GitHub</a></p>
+      </div>
+    </section>
+
+    <section aria-labelledby="start-title">
+      <div class="page-width">
+        <h2 id="start-title">Your first search</h2>
+        <ol class="steps">
+          <li>Enter a station or podcast name, or paste the address of a public page with audio.</li>
+          <li>Choose a result to listen. On desktop, press Enter or Return to open it in your media player.</li>
+          <li>Save anything you want to hear again in Favourites.</li>
+        </ol>
+        <p>For mobile playback controls, timers and playlist transfer, <a href="https://github.com/OnjLouis/StreamSift/blob/main/Mobile-Manual.md">read the iPhone and Android manual</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="page-width">
+      <ul class="footer-links">
+        <li><a href="https://github.com/OnjLouis/StreamSift#readme">Desktop documentation</a></li>
+        <li><a href="https://github.com/OnjLouis/StreamSift/issues">Report a StreamSift problem</a></li>
+        <li><a href="https://github.com/OnjLouis/StreamSift/blob/main/iOS-Privacy.md">iPhone privacy policy</a></li>
+      </ul>
+      <p>Artwork by Alice Louis.</p>
+    </div>
+  </footer>
+</body>
+</html>
