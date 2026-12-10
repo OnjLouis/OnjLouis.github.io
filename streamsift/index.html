@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="StreamSift is a free, accessible way to find and play internet radio, podcasts and public audio on desktop and mobile.">
+  <meta name="description" content="Find internet radio, podcasts and public audio, or listen to and tune remote FM, medium-wave and shortwave receivers with StreamSift.">
   <meta name="theme-color" content="#f4f7fb" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#14191f" media="(prefers-color-scheme: dark)">
-  <meta property="og:title" content="StreamSift – Accessible radio and podcast listening">
-  <meta property="og:description" content="Find internet radio, podcasts and public audio. Listen with a keyboard or screen reader. Free, with no ads or account.">
+  <meta property="og:title" content="StreamSift – Accessible radio, podcasts and SDR tuning">
+  <meta property="og:description" content="Listen to stations and podcasts, find public audio, or tune remote FM-DX, KiwiSDR and compatible OpenWebRX receivers.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://onj.me/streamsift/">
   <meta property="og:image" content="https://onj.me/streamsift/streamsift-icon.png?v=20261206">
   <meta property="og:image:alt" content="StreamSift logo, a pale blue S over dark blue equaliser bars on a blue gradient.">
   <link rel="canonical" href="https://onj.me/streamsift/">
   <link rel="icon" href="streamsift-icon.png?v=20261206" type="image/png">
-  <title>StreamSift – Accessible radio and podcast listening</title>
+  <title>StreamSift – Accessible radio, podcasts and SDR tuning</title>
   <style>
     :root {
       color-scheme: light dark;
@@ -353,9 +353,10 @@
       <img class="app-icon" src="streamsift-icon.png?v=20261206" width="120" height="120" alt="StreamSift logo, a pale blue S over dark blue equaliser bars on a blue gradient.">
       <div>
         <h1>StreamSift</h1>
-        <p class="tagline">Find and play internet radio, podcasts and public audio. Search by name or paste a web address, then choose what you want to hear. StreamSift is designed for keyboard and screen-reader use.</p>
+        <p class="tagline">Find internet radio, podcasts and public audio, or tune a remote radio receiver. StreamSift lets you hear FM, medium wave and shortwave from receivers around the world, with keyboard and screen-reader access built in.</p>
         <div class="actions">
           <a class="action primary" href="#downloads">Choose your download</a>
+          <a class="action" href="#start-receiver">Tune your first receiver</a>
         </div>
       </div>
       <p class="platforms">Free to use. No ads. No account needed.</p>
@@ -366,20 +367,28 @@
         <h2 id="features-title">What you can do with StreamSift</h2>
         <div class="feature-grid">
           <div class="feature">
-            <h3>Find the audio on a page</h3>
-            <p>Search for a radio station or podcast by name. You can also paste a supported webpage, podcast feed, media directory or direct audio link to see what’s available to play.</p>
+            <h3>Tune radios around the world</h3>
+            <p>Browse public FM-DX and KiwiSDR receivers by name, country or type. You can also paste the address of a compatible OpenWebRX or OpenWebRX+ receiver. Listen where the receiver is located and tune it when the operator allows guest control.</p>
+          </div>
+          <div class="feature">
+            <h3>Explore shortwave and AM stereo</h3>
+            <p>On KiwiSDR, choose from 16 analogue modes, including upper and lower sideband, narrowband FM and QAM for C-QUAM AM stereo. Use bandwidth presets or adjust each cutoff separately to reduce interference on one side of a signal.</p>
+          </div>
+          <div class="feature">
+            <h3>Find stations, shows and recordings</h3>
+            <p>Search by station, genre or podcast name. Paste a supported webpage, podcast feed, media directory or direct audio link to see what you can play.</p>
           </div>
           <div class="feature">
             <h3>Listen with a keyboard or screen reader</h3>
-            <p>Browse the results by keyboard on desktop and open them in your chosen media player. Play directly on iPhone and Android, with support for VoiceOver, TalkBack and your phone’s media controls.</p>
+            <p>On desktop, open results in your chosen media player. On iPhone, iPad and Android, use the built-in player with VoiceOver or TalkBack and your device’s media controls.</p>
           </div>
           <div class="feature">
-            <h3>Keep your favourite stations and recordings</h3>
-            <p>Save favourites for quick access or let StreamSift pick one at random. Export them as an M3U8 playlist to take them to another device.</p>
+            <h3>Keep favourites across devices</h3>
+            <p>Save stations and receivers, organise them into playlists, or let StreamSift pick a favourite at random. Export an M3U8 playlist or use a shared folder to keep your favourites together across devices.</p>
           </div>
           <div class="feature">
-            <h3>Pick up a podcast where you left off</h3>
-            <p>On mobile, StreamSift remembers your place in unfinished recordings so you can switch between episodes. Use Now Playing to change speed, or set a sleep timer that fades the audio out.</p>
+            <h3>Follow podcasts on mobile</h3>
+            <p>Subscribe to feeds and pick up episodes where you left off. Adjust playback speed and headphone skip lengths, or set a sleep timer that fades the audio out.</p>
           </div>
         </div>
       </div>
@@ -390,10 +399,10 @@
         <h2 id="downloads-title">Choose your build</h2>
         <div class="download-grid">
           <div class="download">
-            <h3>iPhone</h3>
-            <p>Requires iOS 17 or later.</p>
+            <h3>iPhone and iPad</h3>
+            <p>Requires iOS or iPadOS 17 or later.</p>
             <p><a href="https://apps.apple.com/gb/app/streamsift/id6839556476">Get StreamSift on the App Store</a></p>
-            <p><a href="https://testflight.apple.com/join/9sBNDJpp">Join the StreamSift public beta on TestFlight</a> for the latest iPhone and iPad beta build.</p>
+            <p><a href="https://testflight.apple.com/join/9sBNDJpp">Join the StreamSift public beta on TestFlight</a> to try the newest receiver features.</p>
           </div>
           <div class="download">
             <h3>Android</h3>
@@ -430,13 +439,21 @@
 
     <section aria-labelledby="start-title">
       <div class="page-width">
-        <h2 id="start-title">Your first search</h2>
+        <h2 id="start-title">Getting started</h2>
+        <h3>Find a station, podcast or recording</h3>
         <ol class="steps">
-          <li>Enter a station or podcast name, or paste the address of a public page with audio.</li>
+          <li>Search for a name such as BBC Radio 4 or StroongeCast, or paste a public audio address or podcast feed.</li>
           <li>Choose a result to listen. On desktop, press Enter or Return to open it in your media player.</li>
-          <li>Save anything you want to hear again in Favourites.</li>
+          <li>Save anything you want to hear again in Favourites. On mobile, you can also subscribe to a podcast feed.</li>
         </ol>
-        <p>For mobile playback controls, timers and playlist transfer, <a href="manual.html">read the iPhone and Android manual</a>.</p>
+        <h3 id="start-receiver">Tune your first receiver</h3>
+        <ol class="steps">
+          <li>Open <strong>Radio Receivers</strong>. Filter by name, location, type or guest tuning access. To try a compatible OpenWebRX receiver, paste its page address into the main search field.</li>
+          <li>Play the receiver. Once audio starts, open <strong>Tune</strong> if the receiver allows it. Keep StreamSift open if you’re listening in a separate desktop player.</li>
+          <li>Set the frequency and, where supported, the mode. For a first shortwave listen, try <strong>4.625 MHz in USB</strong> on a KiwiSDR in central or northern Europe to hear the Buzzer.</li>
+        </ol>
+        <p>On FM-DX, changing the frequency can affect everyone sharing that receiver. KiwiSDR and compatible OpenWebRX receivers tune your own listening session.</p>
+        <p><a href="manual.html">Read the mobile manual</a> for tuner controls, playback and playlists.</p>
       </div>
     </section>
   </main>
