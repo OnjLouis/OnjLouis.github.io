@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="What the 16 KiwiSDR tuning modes in StreamSift mean and when to use each one.">
+  <title>KiwiSDR mode glossary | StreamSift</title>
+  <style>
+    :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+    body { margin: 1rem auto 3rem; max-width: 55rem; padding: 0 1rem; line-height: 1.55; }
+    table { width: 100%; border-collapse: collapse; }
+    caption { text-align: left; font-weight: 600; margin-bottom: .5rem; }
+    th, td { padding: .55rem; border: 1px solid GrayText; text-align: left; vertical-align: top; }
+    a:focus-visible { outline: .15rem solid currentColor; outline-offset: .2rem; }
+  </style>
+</head>
+<body>
+  <nav aria-label="StreamSift"><a href="./">StreamSift</a> · <a href="manual.html">Mobile manual</a></nav>
+  <main>
+    <h1>KiwiSDR mode glossary</h1>
+    <p>In StreamSift, play a KiwiSDR receiver, open <strong>Tune</strong> and choose a <strong>Mode</strong>. The mode tells the receiver how to turn the radio signal into audio. Start with <strong>AM</strong> for medium-wave or shortwave broadcasts, <strong>USB</strong> or <strong>LSB</strong> for single-sideband speech, and <strong>CW</strong> for Morse code.</p>
+    <h2>What each mode does</h2>
+    <table>
+      <caption>The 16 KiwiSDR modes in StreamSift, in tuner order</caption>
+      <thead><tr><th scope="col">Mode</th><th scope="col">Meaning</th><th scope="col">When to try it</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">AM</th><td>Amplitude modulation</td><td>Start here for most medium-wave and shortwave broadcast stations.</td></tr>
+        <tr><th scope="row">AMN</th><td>Narrow AM</td><td>Use a narrower filter when a nearby station is interfering. Speech or music may sound duller.</td></tr>
+        <tr><th scope="row">AMW</th><td>Wide AM</td><td>Try it for fuller audio from a strong, clear AM broadcast.</td></tr>
+        <tr><th scope="row">SAM</th><td>Synchronous AM</td><td>Locks to the station’s carrier and uses both sidebands. Try it when ordinary AM sounds distorted as the signal fades.</td></tr>
+        <tr><th scope="row">SAL</th><td>Synchronous AM, lower sideband</td><td>Listen to just the lower half of an AM signal when the upper half has interference.</td></tr>
+        <tr><th scope="row">SAU</th><td>Synchronous AM, upper sideband</td><td>Listen to just the upper half of an AM signal when the lower half has interference.</td></tr>
+        <tr><th scope="row">SAS</th><td>Synchronous AM stereo</td><td>Plays the lower and upper sidebands through separate left and right channels. Useful for comparing interference on either side.</td></tr>
+        <tr><th scope="row">QAM</th><td>C-QUAM AM stereo</td><td>Decodes left and right programme audio from stations that transmit C-QUAM AM stereo. QAM stands for quadrature amplitude modulation.</td></tr>
+        <tr><th scope="row">LSB</th><td>Lower sideband</td><td>Common for amateur voice on lower shortwave bands. Fine-tune until speech sounds natural.</td></tr>
+        <tr><th scope="row">LSN</th><td>Narrow lower sideband</td><td>Use a tighter LSB filter when adjacent signals are getting in the way.</td></tr>
+        <tr><th scope="row">USB</th><td>Upper sideband</td><td>Common for amateur voice on higher shortwave bands and many utility voice transmissions.</td></tr>
+        <tr><th scope="row">USN</th><td>Narrow upper sideband</td><td>Use a tighter USB filter in a busy band or to reduce noise near the voice.</td></tr>
+        <tr><th scope="row">CW</th><td>Continuous wave</td><td>Turns keyed radio signals into the audible tones used for Morse code.</td></tr>
+        <tr><th scope="row">CWN</th><td>Narrow continuous wave</td><td>Use a tighter CW filter to isolate one Morse signal in a crowded band.</td></tr>
+        <tr><th scope="row">NBFM</th><td>Narrowband frequency modulation</td><td>Try it for narrow FM voice, for example on some 10-metre amateur or CB channels.</td></tr>
+        <tr><th scope="row">NNFM</th><td>Extra-narrow FM</td><td>Use it for tighter FM voice signals, including transmissions with around 2.5 kHz deviation.</td></tr>
+      </tbody>
+    </table>
+    <h2>Frequency step and bandwidth</h2>
+    <p><strong>Frequency step</strong> controls how far each adjustment moves along the dial. <strong>Bandwidth</strong> controls how much of the signal around the tuned frequency reaches the audio. In <strong>More Tuning Options</strong>, choose an AM bandwidth preset when available or adjust the lower and upper cutoffs separately. The cutoffs are measured in hertz relative to the tuned frequency. A tighter filter can reduce nearby interference and may also make the audio sound muffled.</p>
+    <p>Further reading from the KiwiSDR project. <a href="https://github.com/jks-prv/KiwiSDR/blob/master/CHANGE_LOG">KiwiSDR mode and filter notes</a> · <a href="https://github.com/jks-prv/kiwiclient/blob/master/kiwiclientd.py">KiwiSDR client mode reference</a></p>
+  </main>
+</body>
+</html>
